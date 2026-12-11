@@ -1,0 +1,70 @@
+# Sienna Virtual SELinux Policy
+# Allows virtual processes to access virtualized storage paths
+
+policy_module(sienna_virtual, 1.0)
+
+# Define types for virtual processes and storage
+type sienna_virtual_process, domain;
+type sienna_virtual_data_file, file_type, data_file_type;
+type sienna_virtual_external_file, file_type, sdcard_type;
+
+# Define the virtual process
+init_daemon_domain(sienna_virtual_process)
+domain_transition_rule(init, sienna_virtual_exec, sienna_virtual_process)
+
+# Allow virtual processes to read/write virtual data
+allow sienna_virtual_process sienna_virtual_data_file:file { read write create unlink getattr setattr };
+allow sienna_virtual_process sienna_virtual_data_file:dir { read write add_name remove_name create rmdir getattr setattr search };
+
+# Allow virtual processes to read/write virtual external storage
+allow sienna_virtual_process sienna_virtual_external_file:file { read write create unlink getattr setattr };
+allow sienna_virtual_process sienna_virtual_external_file:dir { read write add_name remove_name create rmdir getattr setattr search };
+
+# Allow virtual processes to access host app files
+allow sienna_virtual_process app_data_file:file { read getattr };
+allow sienna_virtual_process app_data_file:dir { search getattr };
+
+# Allow virtual processes to use system libraries
+allow sienna_virtual_process system_lib_file:file { read getattr execute };
+
+# Network access for virtual processes
+allow sienna_virtual_process self:netlink_socket { create read write };
+allow sienna_virtual_process netd:unix_stream_socket connectto;
+allow sienna_virtual_process dnsmasq:unix_stream_socket connectto;
+
+# Binder IPC for virtual processes
+allow sienna_virtual_process servicemanager:binder { call transfer };
+allow sienna_virtual_process activity_service:binder { call transfer };
+allow sienna_virtual_process package_service:binder { call transfer };
+allow sienna_virtual_process window_service:binder { call transfer };
+
+# File system access
+allow sienna_virtual_process file_type:filesystem associate;
+allow sienna_virtual_process tmpfs:filesystem associate;
+
+# Property access
+allow sienna_virtual_process default_prop:property_service { set get };
+
+# Capability access
+allow sienna_virtual_process self:capability { sys_admin sys_resource dac_override fowner };
+
+# Socket access
+allow sienna_virtual_process node:tcp_socket { read write create connect };
+allow sienna_virtual_process node:udp_socket { read write create };
+allow sienna_virtual_process node:raw_socket { read write create };
+
+# Log access
+allow sienna_virtual_process kernel:system { log_read };
+
+# Dalvik/ART access
+allow sienna_virtual_process dex2oat_exec:file { read getattr execute };
+allow sienna_virtual_process dalvikcache_data_file:file { read write create getattr };
+
+# SELinux enforcement
+# If in enforcing mode, allow permissive for debugging (remove in production)
+# permissive sienna_virtual_process;
+
+# File contexts
+# These should be added to file_contexts
+# /data/data/com.sienna.virtual/virtual/data(/.*)?   u:object_r:sienna_virtual_data_file:s0
+# /sdcard/Android/data/com.sienna.virtual/virtual/sdcard(/.*)?   u:object_r:sienna_virtual_external_file:s0

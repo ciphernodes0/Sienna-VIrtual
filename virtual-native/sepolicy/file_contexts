@@ -1,0 +1,16 @@
+# Sienna Virtual File Contexts
+# Virtual process binary
+/data/data/com.sienna.virtual/files/sienna_virtual_process(/.*)?   u:object_r:sienna_virtual_exec:s0
+
+# Virtual data storage
+/data/data/com.sienna.virtual/virtual/data(/.*)?   u:object_r:sienna_virtual_data_file:s0
+
+# Virtual external storage
+/sdcard/Android/data/com.sienna.virtual/virtual/sdcard(/.*)?   u:object_r:sienna_virtual_external_file:s0
+/storage/emulated/0/Android/data/com.sienna.virtual/virtual/sdcard(/.*)?   u:object_r:sienna_virtual_external_file:s0
+
+# APK files in virtual storage
+/data/data/com.sienna.virtual/virtual/data/user/[0-9]+/[^/]+/apk(/.*)?   u:object_r:sienna_virtual_data_file:s0
+
+# Native libraries in virtual storage
+/data/data/com.sienna.virtual/virtual/data/user/[0-9]+/[^/]+/lib(/.*)?   u:object_r:sienna_virtual_data_file:s0

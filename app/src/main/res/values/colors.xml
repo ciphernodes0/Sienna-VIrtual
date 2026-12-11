@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sienna Virtual Color Palette -->
+    <!-- Primary - Warm sienna/terracotta tones -->
+    <color name="primary">#C65D3A</color>
+    <color name="primary_variant">#A0472E</color>
+    <color name="primary_light">#E87A5A</color>
+    <color name="primary_dark">#8B3E22</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Secondary - Complementary teal -->
+    <color name="secondary">#2E9B8E</color>
+    <color name="secondary_variant">#1E7A6F</color>
+    <color name="secondary_light">#4EC9BB</color>
+    <color name="on_secondary">#FFFFFF</color>
+
+    <!-- Tertiary - Warm amber -->
+    <color name="tertiary">#D4A843</color>
+    <color name="tertiary_variant">#B88E2E</color>
+    <color name="on_tertiary">#1A1A1A</color>
+
+    <!-- Surface & Background -->
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F5F0ED</color>
+    <color name="surface_container">#F0EBE7</color>
+    <color name="surface_container_high">#E8E2DD</color>
+    <color name="surface_container_highest">#E0DAD5</color>
+    <color name="on_surface">#1C1B1A</color>
+    <color name="on_surface_variant">#4A4947</color>
+
+    <color name="background">#FAF8F6</color>
+    <color name="on_background">#1C1B1A</color>
+
+    <!-- Outline & Borders -->
+    <color name="outline">#7F7D7A</color>
+    <color name="outline_variant">#CBC8C5</color>
+
+    <!-- Error -->
+    <color name="error">#BA1A1A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#410002</color>
+
+    <!-- Success -->
+    <color name="success">#1B6E2B</color>
+    <color name="on_success">#FFFFFF</color>
+    <color name="success_container">#A8F2B8</color>
+    <color name="on_success_container">#00230B</color>
+
+    <!-- Warning -->
+    <color name="warning">#8C6000</color>
+    <color name="on_warning">#FFFFFF</color>
+    <color name="warning_container">#FFDF83</color>
+    <color name="on_warning_container">#2E1D00</color>
+
+    <!-- Scrim & Shadow -->
+    <color name="scrim">#000000</color>
+    <color name="shadow">#000000</color>
+
+    <!-- Inverse -->
+    <color name="inverse_surface">#31302E</color>
+    <color name="inverse_on_surface">#F4F0EC</color>
+    <color name="inverse_primary">#E87A5A</color>
+
+    <!-- Clone Icon Badge Colors -->
+    <color name="badge_red">#E53935</color>
+    <color name="badge_blue">#1E88E5</color>
+    <color name="badge_green">#43A047</color>
+    <color name="badge_orange">#FB8C00</color>
+    <color name="badge_purple">#8E24AA</color>
+    <color name="badge_teal">#00ACC1</color>
+    <color name="badge_pink">#D81B60</color>
+    <color name="badge_indigo">#3949AB</color>
+</resources>

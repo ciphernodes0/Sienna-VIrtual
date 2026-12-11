@@ -1,0 +1,14 @@
+// SELinux Policy for Sienna Virtual
+
+file_contexts {
+    name: "sienna_virtual_file_contexts",
+    src: "file_contexts",
+}
+
+sepolicy {
+    name: "sienna_virtual_sepolicy",
+    src: "sienna_virtual.te",
+    platform: true,
+    vendor: false,
+    host_supported: false,
+}

@@ -1,0 +1,24 @@
+# Sienna Virtual - Local SDK/NDK Configuration
+# Copy this file to local.properties and fill in your paths
+# DO NOT COMMIT local.properties to version control!
+
+## Windows Example:
+# sdk.dir=C\\:\\Users\\yourname\\AppData\\Local\\Android\\Sdk
+# ndk.dir=C\\:\\Users\\yourname\\AppData\\Local\\Android\\Sdk\\ndk\\26.1.10909125
+
+## macOS Example:
+# sdk.dir=/Users/yourname/Library/Android/sdk
+# ndk.dir=/Users/yourname/Library/Android/sdk/ndk/26.1.10909125
+
+## Linux Example:
+# sdk.dir=/home/yourname/Android/Sdk
+# ndk.dir=/home/yourname/Android/Sdk/ndk/26.1.10909125
+
+# SDK location (required)
+sdk.dir=
+
+# NDK location (required for native builds)
+ndk.dir=
+
+# CMake location (optional - will use SDK's cmake if not specified)
+# cmake.dir=

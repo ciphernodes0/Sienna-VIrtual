@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Virtual Core Manifest
+  Declares stub components for multi-process virtualization (20 processes :p0-:p19)
+  Each process gets a full set of stub components: Activity, Service, Provider, Receiver
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.sienna.virtual.core">
+
+    <!-- Permissions required for virtualization -->
+    <!-- Core virtualization -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Camera & Media -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+
+    <!-- Location -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+
+    <!-- Microphone & Audio -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_HOTWORD" />
+
+    <!-- Phone & SMS -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.WRITE_SMS" />
+    <uses-permission android:name="android.permission.USE_SIP" />
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
+
+    <!-- Contacts & Calendar -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <!-- Sensors & Device -->
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.BODY_SENSORS_BACKGROUND" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+
+    <!-- Bluetooth & Nearby Devices -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="android.permission.UWB_RANGING" />
+
+    <!-- Background & Battery -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Storage (legacy + modern) -->
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+
+    <!-- System & Debug -->
+    <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.DUMP" />
+    <uses-permission android:name="android.permission.SET_DEBUG_APP" />
+    <uses-permission android:name="android.permission.SET_ALWAYS_FINISH" />
+    <uses-permission android:name="android.permission.SET_ANIMATION_SCALE" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <uses-permission android:name="android.permission.REAL_GET_TASKS" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
+    <!-- Network & Connectivity -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIMAX_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIMAX_STATE" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.TRANSMIT_IR" />
+
+    <!-- Vibration & Haptics -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Package & App Management -->
+    <uses-permission android:name="android.permission.DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.MOVE_PACKAGE" />
+    <uses-permission android:name="android.permission.CLEAR_APP_CACHE" />
+    <uses-permission android:name="android.permission.GET_PACKAGE_SIZE" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+
+    <!-- Custom permissions for virtual environment -->
+    <permission
+        android:name="com.sienna.virtual.permission.VIRTUAL_MANAGER"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="com.sienna.virtual.permission.CLONE_ACCESS"
+        android:protectionLevel="signature" />
+
+    <application
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:appCategory="utility"
+        android:hardwareAccelerated="true"
+        android:largeHeap="true">
+
+        <!--
+          STUB COMPONENT DECLARATIONS
+          Pre-declared across 20 processes (:p0 through :p19)
+          These are substituted at runtime with target app components
+        -->
+
+        <!-- Process :p0 -->
+        <activity
+            android:name=".stub.StubActivity$C0"
+            android:process=":p0"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C0"
+            android:process=":p0"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C0"
+            android:authorities="com.sienna.virtual.stub.provider.p0"
+            android:process=":p0"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p1 -->
+        <activity
+            android:name=".stub.StubActivity$C1"
+            android:process=":p1"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C1"
+            android:process=":p1"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C1"
+            android:authorities="com.sienna.virtual.stub.provider.p1"
+            android:process=":p1"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p2 -->
+        <activity
+            android:name=".stub.StubActivity$C2"
+            android:process=":p2"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C2"
+            android:process=":p2"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C2"
+            android:authorities="com.sienna.virtual.stub.provider.p2"
+            android:process=":p2"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p3 -->
+        <activity
+            android:name=".stub.StubActivity$C3"
+            android:process=":p3"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C3"
+            android:process=":p3"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C3"
+            android:authorities="com.sienna.virtual.stub.provider.p3"
+            android:process=":p3"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p4 -->
+        <activity
+            android:name=".stub.StubActivity$C4"
+            android:process=":p4"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C4"
+            android:process=":p4"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C4"
+            android:authorities="com.sienna.virtual.stub.provider.p4"
+            android:process=":p4"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p5 -->
+        <activity
+            android:name=".stub.StubActivity$C5"
+            android:process=":p5"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C5"
+            android:process=":p5"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C5"
+            android:authorities="com.sienna.virtual.stub.provider.p5"
+            android:process=":p5"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p6 -->
+        <activity
+            android:name=".stub.StubActivity$C6"
+            android:process=":p6"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C6"
+            android:process=":p6"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C6"
+            android:authorities="com.sienna.virtual.stub.provider.p6"
+            android:process=":p6"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p7 -->
+        <activity
+            android:name=".stub.StubActivity$C7"
+            android:process=":p7"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C7"
+            android:process=":p7"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C7"
+            android:authorities="com.sienna.virtual.stub.provider.p7"
+            android:process=":p7"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p8 -->
+        <activity
+            android:name=".stub.StubActivity$C8"
+            android:process=":p8"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C8"
+            android:process=":p8"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C8"
+            android:authorities="com.sienna.virtual.stub.provider.p8"
+            android:process=":p8"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p9 -->
+        <activity
+            android:name=".stub.StubActivity$C9"
+            android:process=":p9"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C9"
+            android:process=":p9"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C9"
+            android:authorities="com.sienna.virtual.stub.provider.p9"
+            android:process=":p9"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p10 -->
+        <activity
+            android:name=".stub.StubActivity$C10"
+            android:process=":p10"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C10"
+            android:process=":p10"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C10"
+            android:authorities="com.sienna.virtual.stub.provider.p10"
+            android:process=":p10"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p11 -->
+        <activity
+            android:name=".stub.StubActivity$C11"
+            android:process=":p11"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C11"
+            android:process=":p11"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C11"
+            android:authorities="com.sienna.virtual.stub.provider.p11"
+            android:process=":p11"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p12 -->
+        <activity
+            android:name=".stub.StubActivity$C12"
+            android:process=":p12"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C12"
+            android:process=":p12"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C12"
+            android:authorities="com.sienna.virtual.stub.provider.p12"
+            android:process=":p12"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p13 -->
+        <activity
+            android:name=".stub.StubActivity$C13"
+            android:process=":p13"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C13"
+            android:process=":p13"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C13"
+            android:authorities="com.sienna.virtual.stub.provider.p13"
+            android:process=":p13"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p14 -->
+        <activity
+            android:name=".stub.StubActivity$C14"
+            android:process=":p14"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C14"
+            android:process=":p14"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C14"
+            android:authorities="com.sienna.virtual.stub.provider.p14"
+            android:process=":p14"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p15 -->
+        <activity
+            android:name=".stub.StubActivity$C15"
+            android:process=":p15"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C15"
+            android:process=":p15"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C15"
+            android:authorities="com.sienna.virtual.stub.provider.p15"
+            android:process=":p15"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p16 -->
+        <activity
+            android:name=".stub.StubActivity$C16"
+            android:process=":p16"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C16"
+            android:process=":p16"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C16"
+            android:authorities="com.sienna.virtual.stub.provider.p16"
+            android:process=":p16"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p17 -->
+        <activity
+            android:name=".stub.StubActivity$C17"
+            android:process=":p17"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C17"
+            android:process=":p17"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C17"
+            android:authorities="com.sienna.virtual.stub.provider.p17"
+            android:process=":p17"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p18 -->
+        <activity
+            android:name=".stub.StubActivity$C18"
+            android:process=":p18"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C18"
+            android:process=":p18"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C18"
+            android:authorities="com.sienna.virtual.stub.provider.p18"
+            android:process=":p18"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Process :p19 -->
+        <activity
+            android:name=".stub.StubActivity$C19"
+            android:process=":p19"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|density"
+            android:launchMode="standard"
+            android:windowSoftInputMode="stateUnspecified|adjustResize" />
+
+        <service
+            android:name=".stub.StubService$C19"
+            android:process=":p19"
+            android:exported="false" />
+
+        <provider
+            android:name=".stub.StubContentProvider$C19"
+            android:authorities="com.sienna.virtual.stub.provider.p19"
+            android:process=":p19"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Shared Broadcast Receiver (runs in host process) -->
+        <receiver
+            android:name=".stub.StubBroadcastReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.sienna.virtual.action.CLONE_CREATED" />
+                <action android:name="com.sienna.virtual.action.CLONE_DELETED" />
+                <action android:name="com.sienna.virtual.action.CLONE_STARTED" />
+                <action android:name="com.sienna.virtual.action.CLONE_STOPPED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <action android:name="com.sienna.virtual.action.VIRTUAL_IPC" />
+                <action android:name="com.sienna.virtual.action.KEEP_ALIVE" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Main Virtual Engine Service (runs in host process) -->
+        <service
+            android:name=".service.VirtualEngineService"
+            android:exported="false"
+            android:process=":core"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Virtual IPC Service for cross-clone communication -->
+        <service
+            android:name=".service.VirtualIpcService"
+            android:exported="true"
+            android:permission="com.sienna.virtual.permission.CLONE_ACCESS"
+            android:process=":core">
+            <intent-filter>
+                <action android:name="com.sienna.virtual.core.IVirtualIpc" />
+            </intent-filter>
+        </service>
+
+        <!-- Content Provider for inter-process communication -->
+        <provider
+            android:name=".service.VirtualContentProvider"
+            android:authorities="com.sienna.virtual.core.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:multiprocess="true" />
+
+        <!-- Virtual Package Manager Service (runs in server process) -->
+        <service
+            android:name=".server.VPackageManagerService"
+            android:exported="true"
+            android:permission="com.sienna.virtual.permission.CLONE_ACCESS"
+            android:process=":server">
+            <intent-filter>
+                <action android:name="com.sienna.virtual.core.IVirtualPackageManager" />
+            </intent-filter>
+        </service>
+
+        <!-- Virtual Activity Manager Service (runs in server process) -->
+        <service
+            android:name=".server.VActivityManagerService"
+            android:exported="true"
+            android:permission="com.sienna.virtual.permission.CLONE_ACCESS"
+            android:process=":server">
+            <intent-filter>
+                <action android:name="com.sienna.virtual.core.IVirtualActivityManager" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>
